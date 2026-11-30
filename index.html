@@ -19,7 +19,7 @@
 
     <!-- Player & Controls Card -->
     <section class="card player-card">
-      <!-- Top Duration Control -->
+      <!-- Top Duration & Playback Controls -->
       <div class="duration-bar">
         <div class="duration-input-group">
           <label for="snippet-duration">Snippet Length (sec)</label>
@@ -42,9 +42,20 @@
           </div>
         </div>
 
-        <button type="button" id="play-snippet-btn" class="btn btn-primary" disabled>
-          Loading Track...
-        </button>
+        <div class="playback-controls">
+            <button type="button" id="play-snippet-btn" class="btn btn-primary" disabled>
+              Loading Track...
+            </button>
+            <button type="button" id="pause-snippet-btn" class="btn btn-pause" disabled>
+              Pause
+            </button>
+            <button type="button" id="prev-arrow-btn" class="btn btn-nav" title="Previous Song" aria-label="Previous Song">
+                &larr;
+            </button>
+            <button type="button" id="next-arrow-btn" class="btn btn-nav" title="Next Song" aria-label="Next Song">
+                &rarr;
+            </button>
+          </div>
       </div>
 
       <!-- Mystery Stage + Hidden Local MP4 Video -->
@@ -64,8 +75,14 @@
 
           <p id="player-status" class="player-status">Loading audio file...</p>
 
-          <div class="progress-track" aria-hidden="true">
-            <div id="snippet-progress-bar" class="progress-fill"></div>
+          <!-- Live Snippet Timer & Progress Bar -->
+          <div class="timer-wrapper">
+            <div id="snippet-timer-display" class="timer-display" aria-live="off">
+              0.0s / 5.0s
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="snippet-progress-bar" class="progress-fill"></div>
+            </div>
           </div>
         </div>
 

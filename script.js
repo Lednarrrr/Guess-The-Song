@@ -1,38 +1,53 @@
 /* ==========================================================================
    HARDCODED MP4 SONG CONFIGURATION
-   Put your .mp4 files inside the "videos/" folder in your repository, then
-   list their exact relative paths and accepted song names below.
    ========================================================================== */
    const SONGS = [
     {
-      file: "videos/Cup of Joe - Patutunguhan (Official Lyric Visualizer).mp4",
+        file: "videos/Cup of Joe - Patutunguhan (Official Lyric Visualizer).mp4",
+        acceptedTitles: [
+          "Patutunguhan",
+          "Cup of Joe - Patutunguhan",
+          "Patutunguhan - Cup of Joe"
+        ],
+        startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Cup of Joe - Estranghero (Official Music Video).mp4",
       acceptedTitles: [
-        "Patutunguhan",
-        "Cup of Joe - Patutunguhan",
-        "Patutunguhan - Cup of Joe"
+        "Estranghero",
+        "Cup of Joe - Estranghero",
+        "Estranghero - Cup of Joe"
       ],
       startOffsetSeconds: 0
-    }
+    },
+    
   ];
   
   /* ==========================================================================
      STATE & DOM REFERENCES
      ========================================================================== */
   let currentSongIndex = 0;
-  let isSnippetMode = false;
+  let isSnippetPlaying = false;
+  let isSnippetPausedMidway = false;
   let isRevealed = false;
   let pausedAtTime = 0;
-  let snippetTimer = null;
+  let activeTargetEndTime = 0;
+  let activeTargetDuration = 5;
+  let timerFrameId = null;
   
   const roundBadge = document.getElementById("round-badge");
   const durationInput = document.getElementById("snippet-duration");
   const presetButtons = document.querySelectorAll(".preset-btn");
   const playSnippetBtn = document.getElementById("play-snippet-btn");
+  const pauseSnippetBtn = document.getElementById("pause-snippet-btn");
+  const prevArrowBtn = document.getElementById("prev-arrow-btn");
+  const nextArrowBtn = document.getElementById("next-arrow-btn");
   
   const mysteryStage = document.getElementById("mystery-stage");
   const vinylDisc = document.getElementById("vinyl-disc");
   const equalizer = document.getElementById("equalizer");
   const playerStatus = document.getElementById("player-status");
+  const timerDisplay = document.getElementById("snippet-timer-display");
   const progressBar = document.getElementById("snippet-progress-bar");
   const videoWrapper = document.getElementById("video-wrapper");
   const videoEl = document.getElementById("song-video");
@@ -61,12 +76,20 @@
     return SONGS[currentSongIndex];
   }
   
+  function updateTimerUI(elapsedSeconds, totalSeconds) {
+    const clampedElapsed = Math.max(0, Math.min(elapsedSeconds, totalSeconds));
+    const pct = totalSeconds > 0 ? (clampedElapsed / totalSeconds) * 100 : 0;
+    timerDisplay.textContent = `${clampedElapsed.toFixed(1)}s / ${totalSeconds.toFixed(1)}s`;
+    progressBar.style.width = `${pct}%`;
+  }
+  
   function loadSong(index) {
     currentSongIndex = index;
     const song = getCurrentSong();
   
-    clearInterval(snippetTimer);
-    isSnippetMode = false;
+    stopSnippetTimerLoop();
+    isSnippetPlaying = false;
+    isSnippetPausedMidway = false;
     isRevealed = false;
     pausedAtTime = 0;
   
@@ -84,17 +107,23 @@
     revealedBanner.classList.add("hidden");
     nextSongBtn.classList.add("hidden");
   
-    progressBar.style.width = "0%";
+    const initialDuration = getSnippetDuration();
+    updateTimerUI(0, initialDuration);
     setVisualPlayingState(false);
   
     playSnippetBtn.disabled = true;
     playSnippetBtn.textContent = "Loading Track...";
+    pauseSnippetBtn.disabled = true;
     playerStatus.textContent = "Loading audio file...";
   
     if (SONGS.length > 1) {
       roundBadge.textContent = `Track ${currentSongIndex + 1} of ${SONGS.length}`;
+      prevArrowBtn.disabled = index <= 0;
+      nextArrowBtn.disabled = SONGS.length <= 1;
     } else {
       roundBadge.textContent = "Late Night Listening Lounge";
+      prevArrowBtn.disabled = index <= 0;
+      nextArrowBtn.disabled = SONGS.length <= 1;
     }
   
     videoEl.src = song.file;
@@ -104,6 +133,7 @@
   videoEl.addEventListener("loadedmetadata", () => {
     playSnippetBtn.disabled = false;
     playSnippetBtn.textContent = "Play Snippet";
+    pauseSnippetBtn.disabled = true;
     playerStatus.textContent = "Ready — press Play Snippet to listen.";
   });
   
@@ -111,28 +141,29 @@
     const song = getCurrentSong();
     playSnippetBtn.disabled = true;
     playSnippetBtn.textContent = "File Not Found";
+    pauseSnippetBtn.disabled = true;
     playerStatus.textContent = `Could not load "${song.file}" — verify the file exists in your videos/ folder.`;
   });
   
   videoEl.addEventListener("play", () => {
     setVisualPlayingState(true);
-    if (isSnippetMode && !isRevealed) {
-      startSnippetMonitor();
+    if (isSnippetPlaying && !isRevealed) {
+      startSnippetTimerLoop();
     }
   });
   
   videoEl.addEventListener("pause", () => {
     setVisualPlayingState(false);
-    clearInterval(snippetTimer);
+    stopSnippetTimerLoop();
   });
   
   videoEl.addEventListener("ended", () => {
     setVisualPlayingState(false);
-    clearInterval(snippetTimer);
+    stopSnippetTimerLoop();
   });
   
   /* ==========================================================================
-     SNIPPET PLAYBACK & DURATION CONTROL
+     EXACT SNIPPET TIMER, PLAY / RESUME & PAUSE CONTROLS
      ========================================================================== */
   function getSnippetDuration() {
     const raw = parseFloat(durationInput.value);
@@ -145,57 +176,139 @@
     equalizer.classList.toggle("active", isPlaying);
   }
   
-  function playSnippet() {
-    if (isRevealed || !videoEl.src) return;
+  function stopSnippetTimerLoop() {
+    if (timerFrameId !== null) {
+      cancelAnimationFrame(timerFrameId);
+      timerFrameId = null;
+    }
+  }
   
-    clearInterval(snippetTimer);
+  function startSnippetTimerLoop() {
+    stopSnippetTimerLoop();
     const song = getCurrentSong();
-    const duration = getSnippetDuration();
     const startAt = song.startOffsetSeconds || 0;
   
-    isSnippetMode = true;
-    progressBar.style.width = "0%";
-    playerStatus.textContent = `Playing ${duration}s snippet...`;
-    playSnippetBtn.textContent = "Replay Snippet";
+    function tick() {
+      if (!isSnippetPlaying || isRevealed) return;
+  
+      const current = videoEl.currentTime;
+      const elapsed = Math.max(0, current - startAt);
+      updateTimerUI(elapsed, activeTargetDuration);
+  
+      // Stop cleanly on the exact entered second
+      if (current >= activeTargetEndTime || videoEl.ended) {
+        videoEl.pause();
+        if (!videoEl.ended) {
+          videoEl.currentTime = activeTargetEndTime;
+        }
+  
+        isSnippetPlaying = false;
+        isSnippetPausedMidway = false;
+        pausedAtTime = activeTargetEndTime;
+  
+        setVisualPlayingState(false);
+        updateTimerUI(activeTargetDuration, activeTargetDuration);
+  
+        playSnippetBtn.disabled = false;
+        playSnippetBtn.textContent = "Replay Snippet";
+        pauseSnippetBtn.disabled = true;
+        playerStatus.textContent = `Stopped at ${activeTargetDuration.toFixed(1)}s — enter the song title below!`;
+        return;
+      }
+  
+      timerFrameId = requestAnimationFrame(tick);
+    }
+  
+    timerFrameId = requestAnimationFrame(tick);
+  }
+  
+  function playOrResumeSnippet() {
+    if (isRevealed || !videoEl.src) return;
+  
+    const song = getCurrentSong();
+    const startAt = song.startOffsetSeconds || 0;
+    const maxMediaDuration = Number.isFinite(videoEl.duration)
+      ? Math.max(0.5, videoEl.duration - startAt)
+      : 60;
+  
+    // If not resuming from a manual mid-snippet pause, start fresh from startAt
+    if (!isSnippetPausedMidway) {
+      activeTargetDuration = Math.min(getSnippetDuration(), maxMediaDuration);
+      activeTargetEndTime = startAt + activeTargetDuration;
+      videoEl.currentTime = startAt;
+      updateTimerUI(0, activeTargetDuration);
+    }
+  
+    isSnippetPlaying = true;
+    isSnippetPausedMidway = false;
+  
+    playSnippetBtn.disabled = true;
+    playSnippetBtn.textContent = "Playing...";
+    pauseSnippetBtn.disabled = false;
+    playerStatus.textContent = `Playing ${activeTargetDuration.toFixed(1)}s snippet...`;
   
     videoEl.muted = false;
     videoEl.volume = 1;
-    videoEl.currentTime = startAt;
     videoEl.play().catch(() => {
+      isSnippetPlaying = false;
+      playSnippetBtn.disabled = false;
+      playSnippetBtn.textContent = "Play Snippet";
+      pauseSnippetBtn.disabled = true;
       playerStatus.textContent = "Tap Play Snippet again to allow audio playback.";
     });
   }
   
-  function startSnippetMonitor() {
-    clearInterval(snippetTimer);
+  function pauseSnippet() {
+    if (!isSnippetPlaying || isRevealed) return;
+  
+    stopSnippetTimerLoop();
+    videoEl.pause();
+  
     const song = getCurrentSong();
-    const duration = getSnippetDuration();
     const startAt = song.startOffsetSeconds || 0;
+    const elapsed = Math.max(0, videoEl.currentTime - startAt);
   
-    snippetTimer = setInterval(() => {
-      const elapsed = Math.max(0, videoEl.currentTime - startAt);
-      const pct = Math.min(100, (elapsed / duration) * 100);
-      progressBar.style.width = `${pct}%`;
+    isSnippetPlaying = false;
+    isSnippetPausedMidway = true;
+    pausedAtTime = videoEl.currentTime;
   
-      if (elapsed >= duration || videoEl.ended) {
-        clearInterval(snippetTimer);
-        isSnippetMode = false;
-        pausedAtTime = videoEl.currentTime;
-        videoEl.pause();
-        setVisualPlayingState(false);
-        progressBar.style.width = "100%";
-        playerStatus.textContent = `Snippet paused at ${pausedAtTime.toFixed(1)}s — enter the song title below!`;
-      }
-    }, 30);
+    updateTimerUI(elapsed, activeTargetDuration);
+    playSnippetBtn.disabled = false;
+    playSnippetBtn.textContent = "Resume";
+    pauseSnippetBtn.disabled = true;
+    playerStatus.textContent = `Paused at ${elapsed.toFixed(1)}s of ${activeTargetDuration.toFixed(1)}s`;
   }
   
-  playSnippetBtn.addEventListener("click", playSnippet);
+  playSnippetBtn.addEventListener("click", playOrResumeSnippet);
+  pauseSnippetBtn.addEventListener("click", pauseSnippet);
+  
+  function handleDurationChange(newSeconds) {
+    if (isRevealed) return;
+  
+    // Reset mid-snippet pause state so the new duration applies cleanly
+    if (isSnippetPlaying) {
+      stopSnippetTimerLoop();
+      videoEl.pause();
+      isSnippetPlaying = false;
+    }
+    isSnippetPausedMidway = false;
+    pausedAtTime = 0;
+  
+    updateTimerUI(0, newSeconds);
+    if (videoEl.readyState >= 1) {
+      playSnippetBtn.disabled = false;
+      playSnippetBtn.textContent = "Play Snippet";
+      pauseSnippetBtn.disabled = true;
+      playerStatus.textContent = `Snippet set to ${newSeconds}s — press Play Snippet.`;
+    }
+  }
   
   presetButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       presetButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       durationInput.value = btn.dataset.seconds;
+      handleDurationChange(getSnippetDuration());
     });
   });
   
@@ -204,6 +317,7 @@
     presetButtons.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.seconds === val);
     });
+    handleDurationChange(getSnippetDuration());
   });
   
   /* ==========================================================================
@@ -244,10 +358,11 @@
   function revealSong() {
     const song = getCurrentSong();
     isRevealed = true;
-    isSnippetMode = false;
-    clearInterval(snippetTimer);
+    isSnippetPlaying = false;
+    isSnippetPausedMidway = false;
+    stopSnippetTimerLoop();
   
-    // Uncover the video and show player controls
+    // Uncover the video and enable full player controls
     mysteryStage.classList.add("hidden");
     videoWrapper.classList.remove("is-hidden");
     videoWrapper.classList.add("is-revealed");
@@ -267,18 +382,26 @@
   
     playSnippetBtn.disabled = true;
     playSnippetBtn.textContent = "Song Revealed";
+    pauseSnippetBtn.disabled = true;
   
-    // Resume playback seamlessly from where the snippet paused
+    // Resume playback from the exact second where the snippet stopped
     const resumePoint =
       pausedAtTime > 0 ? pausedAtTime : song.startOffsetSeconds || 0;
     videoEl.currentTime = resumePoint;
     videoEl.play();
   }
   
-  nextSongBtn.addEventListener("click", () => {
-    const nextIndex = (currentSongIndex + 1) % SONGS.length;
-    loadSong(nextIndex);
-  });
+  function goToSong(step) {
+    if (SONGS.length <= 1) return;
+    if (step < 0 && currentSongIndex <= 0) return;
+  
+    const targetIndex = (currentSongIndex + step) % SONGS.length;
+    loadSong(targetIndex);
+  }
+  
+  prevArrowBtn.addEventListener("click", () => goToSong(-1));
+  nextArrowBtn.addEventListener("click", () => goToSong(1));
+  nextSongBtn.addEventListener("click", () => goToSong(1));
   
   /* ==========================================================================
      DESCENDING SCOREBOARD TRACKER
