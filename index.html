@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guess the Song</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <span class="badge">Late Night Listening Lounge</span>
+      <h1>Guess the Track</h1>
+      <p class="subtitle">Listen to a quick snippet, name the song, and unlock the video.</p>
+    </header>
+
+    <!-- Player & Controls Card -->
+    <section class="card player-card">
+      <!-- Top Duration Control -->
+      <div class="duration-bar">
+        <div class="duration-input-group">
+          <label for="snippet-duration">Snippet Length (sec)</label>
+          <div class="input-with-presets">
+            <input
+              type="number"
+              id="snippet-duration"
+              min="1"
+              max="60"
+              step="1"
+              value="5"
+              aria-label="Snippet duration in seconds"
+            />
+            <div class="preset-pills" role="group" aria-label="Quick duration presets">
+              <button type="button" class="preset-btn" data-seconds="2">2s</button>
+              <button type="button" class="preset-btn active" data-seconds="5">5s</button>
+              <button type="button" class="preset-btn" data-seconds="10">10s</button>
+              <button type="button" class="preset-btn" data-seconds="15">15s</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="play-snippet-btn" class="btn btn-primary" disabled>
+          Loading Audio...
+        </button>
+      </div>
+
+      <!-- Mystery Stage + Hidden YouTube Embed -->
+      <div class="media-stage">
+        <!-- Shown while unrevealed -->
+        <div id="mystery-stage" class="mystery-stage">
+          <div id="vinyl-disc" class="vinyl-disc" aria-hidden="true">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">
+              <span>?</span>
+            </div>
+          </div>
+
+          <div class="equalizer" id="equalizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <p id="player-status" class="player-status">Preparing turntable...</p>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="snippet-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Hidden until correct guess -->
+        <div id="video-wrapper" class="video-wrapper is-hidden">
+          <div id="yt-player"></div>
+        </div>
+      </div>
+
+      <!-- Reveal / Guess Form -->
+      <div class="reveal-section">
+        <div id="revealed-banner" class="revealed-banner hidden">
+          <span class="revealed-tag">Unlocked</span>
+          <h2 id="revealed-title"></h2>
+        </div>
+
+        <form id="guess-form" class="guess-form" autocomplete="off">
+          <input
+            type="text"
+            id="song-guess-input"
+            placeholder="Type the song name to reveal..."
+            aria-label="Song name guess"
+            required
+          />
+          <button type="submit" id="reveal-btn" class="btn btn-reveal">REVEAL</button>
+        </form>
+
+        <p id="guess-feedback" class="guess-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Descending Scoreboard Card -->
+    <section class="card scoreboard-card">
+      <div class="scoreboard-header">
+        <div>
+          <h2>Scoreboard</h2>
+          <p class="scoreboard-sub">Sorted automatically from highest to lowest score</p>
+        </div>
+        <button type="button" id="clear-scores-btn" class="btn btn-ghost">Reset Board</button>
+      </div>
+
+      <form id="score-form" class="score-form" autocomplete="off">
+        <input
+          type="text"
+          id="player-name-input"
+          placeholder="Player name"
+          maxlength="24"
+          aria-label="Player name"
+          required
+        />
+        <input
+          type="number"
+          id="player-score-input"
+          value="1"
+          step="1"
+          aria-label="Points to add"
+          required
+        />
+        <button type="submit" class="btn btn-secondary">Add / Update</button>
+      </form>
+
+      <ul id="scoreboard-list" class="scoreboard-list"></ul>
+      <p id="empty-scores" class="empty-scores">No scores yet. Add a player above to start tracking.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
