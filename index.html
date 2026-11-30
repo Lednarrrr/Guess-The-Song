@@ -12,7 +12,7 @@
 <body>
   <main class="app-container">
     <header class="app-header">
-      <span class="badge">Late Night Listening Lounge</span>
+      <span class="badge" id="round-badge">Late Night Listening Lounge</span>
       <h1>Guess the Track</h1>
       <p class="subtitle">Listen to a quick snippet, name the song, and unlock the video.</p>
     </header>
@@ -43,13 +43,13 @@
         </div>
 
         <button type="button" id="play-snippet-btn" class="btn btn-primary" disabled>
-          Loading Audio...
+          Loading Track...
         </button>
       </div>
 
-      <!-- Mystery Stage + Hidden YouTube Embed -->
+      <!-- Mystery Stage + Hidden Local MP4 Video -->
       <div class="media-stage">
-        <!-- Shown while unrevealed -->
+        <!-- Covers the video completely until revealed -->
         <div id="mystery-stage" class="mystery-stage">
           <div id="vinyl-disc" class="vinyl-disc" aria-hidden="true">
             <div class="vinyl-grooves"></div>
@@ -62,7 +62,7 @@
             <span></span><span></span><span></span><span></span><span></span>
           </div>
 
-          <p id="player-status" class="player-status">Preparing turntable...</p>
+          <p id="player-status" class="player-status">Loading audio file...</p>
 
           <div class="progress-track" aria-hidden="true">
             <div id="snippet-progress-bar" class="progress-fill"></div>
@@ -71,15 +71,20 @@
 
         <!-- Hidden until correct guess -->
         <div id="video-wrapper" class="video-wrapper is-hidden">
-          <div id="yt-player"></div>
+          <video id="song-video" preload="metadata" playsinline></video>
         </div>
       </div>
 
       <!-- Reveal / Guess Form -->
       <div class="reveal-section">
         <div id="revealed-banner" class="revealed-banner hidden">
-          <span class="revealed-tag">Unlocked</span>
-          <h2 id="revealed-title"></h2>
+          <div class="revealed-info">
+            <span class="revealed-tag">Unlocked</span>
+            <h2 id="revealed-title"></h2>
+          </div>
+          <button type="button" id="next-song-btn" class="btn btn-secondary hidden">
+            Next Track &rarr;
+          </button>
         </div>
 
         <form id="guess-form" class="guess-form" autocomplete="off">
