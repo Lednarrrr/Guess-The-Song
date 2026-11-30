@@ -3,24 +3,263 @@
    ========================================================================== */
    const SONGS = [
     {
-        file: "videos/Cup of Joe - Patutunguhan (Official Lyric Visualizer).mp4",
-        acceptedTitles: [
-          "Patutunguhan",
-          "Cup of Joe - Patutunguhan",
-          "Patutunguhan - Cup of Joe"
-        ],
-        startOffsetSeconds: 0
-    },
-    {
-      file: "videos/Cup of Joe - Estranghero (Official Music Video).mp4",
+      file: "videos/Uncle Dags - WENG-WENG (feat. Gaspari) [Official Audio].mp4",
+      challenge: "Sing It",
       acceptedTitles: [
-        "Estranghero",
-        "Cup of Joe - Estranghero",
-        "Estranghero - Cup of Joe"
+        "Weng Weng",
+        "Weng-Weng",
+        "Wengweng",
+        "Uncle Dags Weng Weng",
+        "Uncle Dags - Weng Weng",
+        "Weng Weng by Uncle Dags"
       ],
       startOffsetSeconds: 0
     },
-    
+    {
+      file: "videos/Lyca Gairanod - Puede Nang Mangarap.mov",
+      challenge: "Dance It",
+      acceptedTitles: [
+        "Puede Nang Mangarap",
+        "Pwede Nang Mangarap",
+        "Puede Na Mangarap",
+        "Pwede Na Mangarap",
+        "Lyca Gairanod Puede Nang Mangarap",
+        "Lyca Gairanod Pwede Nang Mangarap",
+        "Puede Nang Mangarap by Lyca Gairanod",
+        "Pwede Nang Mangarap by Lyca Gairanod"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Mariah Deborah - Na Para Bang (Official Music Video).mov",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Na Para Bang",
+        "Naparabang",
+        "Mariah Deborah Na Para Bang",
+        "Mariah Deborah - Na Para Bang",
+        "Na Para Bang by Mariah Deborah"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Bugoy na Koykoy - Tatlong Wife (Official Music Video).mp4",
+      challenge: "Sing It & Dance It",
+      acceptedTitles: [
+        "Tatlong Wife",
+        "3 Wife",
+        "Tatlong Wives",
+        "Bugoy na Koykoy Tatlong Wife",
+        "Bugoy na Koykoy - Tatlong Wife",
+        "Tatlong Wife by Bugoy na Koykoy"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/SIX SEVEN 67 (DJ CABELO) (DJ TCHOUZEN).mp4",
+      challenge: "Dance It",
+      acceptedTitles: [
+        "Six Seven",
+        "67",
+        "Six Seven 67",
+        "6 7",
+        "Sixty Seven",
+        "Six-Seven"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Skusta Clee - Since Day One ft. Flow G (Offical Music Video).mp4",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Since Day One",
+        "Since Day 1",
+        "Skusta Clee Since Day One",
+        "Skusta Clee - Since Day One",
+        "Since Day One by Skusta Clee",
+        "Since Day One Skusta Clee"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Tori Kelly - Don't You Worry 'Bout A Thing (Official Video).mp4",
+      challenge: "Dance It",
+      acceptedTitles: [
+        "Don't You Worry 'Bout A Thing",
+        "Dont You Worry Bout A Thing",
+        "Don't You Worry About A Thing",
+        "Dont You Worry About A Thing",
+        "Tori Kelly Don't You Worry 'Bout A Thing",
+        "Tori Kelly Dont You Worry Bout A Thing",
+        "Dont You Worry Bout A Thing by Tori Kelly"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Cianne - Traffic (Music Video).mov",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Traffic",
+        "Cianne Traffic",
+        "Cianne - Traffic",
+        "Traffic by Cianne"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Baby Dolls - 'Oohh Lala Baby' Official Music Video.mov",
+      challenge: "Dance It",
+      acceptedTitles: [
+        "Oohh Lala Baby",
+        "Ooh Lala Baby",
+        "Oh Lala Baby",
+        "Ohh Lala Baby",
+        "Ooh La La Baby",
+        "Oh La La Baby",
+        "Baby Dolls Oohh Lala Baby",
+        "Baby Dolls Ooh Lala Baby",
+        "Ooh Lala Baby by Baby Dolls"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Sanya Lopez - Hot Maria Clara (Official Music Video).mp4",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Hot Maria Clara",
+        "Sanya Lopez Hot Maria Clara",
+        "Sanya Lopez - Hot Maria Clara",
+        "Hot Maria Clara by Sanya Lopez"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/IV OF SPADES - Kabisado (Official Lyric Video).mov",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Kabisado",
+        "IV of Spades Kabisado",
+        "IV of Spades - Kabisado",
+        "4 of Spades Kabisado",
+        "Kabisado by IV of Spades"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Willie Revillame - Syempre (Official Lyric Video).mp4",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Siyempre",
+        "Syempre",
+        "Willie Revillame Siyempre",
+        "Willie Revillame Syempre",
+        "Willie Revillame - Siyempre",
+        "Siyempre by Willie Revillame",
+        "Syempre by Willie Revillame"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Hawak Mo Ang Beat © DJ Mogo (Official Release).mp4",
+      challenge: "Dance It",
+      acceptedTitles: [
+        "Hawak Mo Ang Beat",
+        "Hawak Mo Na Ang Beat",
+        "Hawak Mo Ang Beat DJ Mogo",
+        "Hawak Mo Ang Beat by DJ Mogo",
+        "DJ Mogo Hawak Mo Ang Beat"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Kalapastangan.mov",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Kalapastangan"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Kiddotin - Ayoko Maging Kaibigan (Visualizer).mp4",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Ayoko Maging Kaibigan Ka",
+        "Ayoko Maging Kaibigan",
+        "Ayaw Ko Maging Kaibigan",
+        "Ayaw Ko Maging Kaibigan Ka",
+        "Kiddotin Ayoko Maging Kaibigan",
+        "Kiddotin - Ayoko Maging Kaibigan",
+        "Ayoko Maging Kaibigan by Kiddotin"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Orange & Lemons - Hanggang Kailan (Umuwi Ka Na Baby) ( Official Music Video ).mov",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Hanggang Kailan",
+        "Umuwi Ka Na Baby",
+        "Hanggang Kailan Umuwi Ka Na Baby",
+        "Hanggang Kailan - Umuwi Ka Na Baby",
+        "Umuwi Ka Na Baby Hanggang Kailan",
+        "Orange and Lemons Hanggang Kailan",
+        "Orange & Lemons Hanggang Kailan",
+        "Hanggang Kailan by Orange and Lemons",
+        "Umuwi Ka Na Baby by Orange and Lemons"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Donnalyn Bartolome — Kakaibabe [Official Music Video].mov",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Kakaibabe",
+        "Kakaibabe by Donnalyn",
+        "Kakaibabe by Donnalyn Bartolome",
+        "Donnalyn Bartolome Kakaibabe",
+        "Donnalyn Kakaibabe",
+        "Donnalyn Bartolome - Kakaibabe"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Hayaan Mo Sila - Ex Battalion x O.C Dawgs (Official Music Video).mov",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Hayaan Mo Sila",
+        "Hayaan Mo Sila by Ex Battalion",
+        "Hayaan Mo Sila Ex Battalion",
+        "Ex Battalion Hayaan Mo Sila",
+        "Ex Battalion - Hayaan Mo Sila",
+        "Hayaan Mo Sila Ex Battalion OC Dawgs"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/Cup of Joe - Patutunguhan (Official Lyric Visualizer).mp4",
+      challenge: "Sing It",
+      acceptedTitles: [
+        "Patutunguhan",
+        "Cup of Joe Patutunguhan",
+        "Cup of Joe - Patutunguhan",
+        "Patutunguhan Cup of Joe",
+        "Patutunguhan by Cup of Joe"
+      ],
+      startOffsetSeconds: 0
+    },
+    {
+      file: "videos/groundZERO, Tyler, Primera, ODP - TMA (Official Music Video) Starring Sara Joe and Dinorobong Tubo.mp4",
+      challenge: "Dance It",
+      acceptedTitles: [
+        "Dinorobong Tubo",
+        "Dinorobongtubo",
+        "TMA",
+        "TMA Dinorobong Tubo",
+        "TMA - Dinorobong Tubo",
+        "Dinorobong Tubo TMA"
+      ],
+      startOffsetSeconds: 0
+    }
   ];
   
   /* ==========================================================================
@@ -117,7 +356,8 @@
     playerStatus.textContent = "Loading audio file...";
   
     if (SONGS.length > 1) {
-      roundBadge.textContent = `Track ${currentSongIndex + 1} of ${SONGS.length}`;
+      const tag = song.challenge ? ` • ${song.challenge}` : "";
+      roundBadge.textContent = `Track ${currentSongIndex + 1} of ${SONGS.length}${tag}`;
       prevArrowBtn.disabled = index <= 0;
       nextArrowBtn.disabled = SONGS.length <= 1;
     } else {
@@ -326,6 +566,9 @@
   function normalizeText(str) {
     return str
       .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/['’]/g, "")
+      .replace(/[-–—/]+/g, " ")
       .replace(/[^a-z0-9\s]/g, "")
       .replace(/\s+/g, " ")
       .trim();
@@ -339,9 +582,14 @@
     if (!userGuess) return;
   
     const song = getCurrentSong();
-    const isMatch = song.acceptedTitles.some(
-      (title) => normalizeText(title) === userGuess
-    );
+    const compactGuess = userGuess.replace(/\s+/g, "");
+    const isMatch = song.acceptedTitles.some((title) => {
+      const normalizedTitle = normalizeText(title);
+      return (
+        normalizedTitle === userGuess ||
+        normalizedTitle.replace(/\s+/g, "") === compactGuess
+      );
+    });
   
     if (!isMatch) {
       guessFeedback.textContent = "Incorrect song name — keep listening and try again!";
